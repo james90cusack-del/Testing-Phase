@@ -18,13 +18,11 @@ const INDEX_HTML = `<!DOCTYPE html>
       --border-soft: #e2e8f0;
     }
 
-
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
 
     .ticker-wrap {
       overflow: hidden;
@@ -32,24 +30,20 @@ const INDEX_HTML = `<!DOCTYPE html>
       width: 100%;
     }
 
-
     .ticker-track {
       display: flex;
       width: max-content;
       animation: scroll-rtl 260s linear infinite;
     }
 
-
     .ticker-wrap:hover .ticker-track {
       animation-play-state: paused;
     }
-
 
     @keyframes scroll-rtl {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
-
 
     .country-path {
       fill: #d8e2ec;
@@ -60,17 +54,14 @@ const INDEX_HTML = `<!DOCTYPE html>
       transition: fill 0.16s ease;
     }
 
-
     .country-path.has-news {
       fill: #9cb3c9;
     }
-
 
     .country-path:hover,
     .country-path.is-hovered {
       fill: #2c5282;
     }
-
 
     .map-capital-dot {
       fill: #1e3a5f;
@@ -78,7 +69,6 @@ const INDEX_HTML = `<!DOCTYPE html>
       stroke-width: 1.1;
       pointer-events: none;
     }
-
 
     .map-country-label {
       font-size: 8.5px;
@@ -90,7 +80,6 @@ const INDEX_HTML = `<!DOCTYPE html>
       stroke-linejoin: round;
       pointer-events: none;
     }
-
 
     .map-capital-label {
       font-size: 7px;
@@ -156,7 +145,6 @@ const INDEX_HTML = `<!DOCTYPE html>
         </div>
       </div>
 
-
       <div class="flex items-center gap-2 text-xs text-slate-600">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200">
           <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
@@ -164,7 +152,6 @@ const INDEX_HTML = `<!DOCTYPE html>
         </span>
       </div>
     </div>
-
 
     <div class="bg-[#1e3a5f] text-white border-t border-[#2c5282] flex items-center">
       <div class="shrink-0 bg-[#2c5282] px-3 py-2 text-xs font-bold uppercase tracking-wider z-10 border-r border-white/15">
@@ -175,7 +162,6 @@ const INDEX_HTML = `<!DOCTYPE html>
       </div>
     </div>
   </header>
-
 
   <main class="max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
     <section class="lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
@@ -194,11 +180,9 @@ const INDEX_HTML = `<!DOCTYPE html>
         </div>
       </div>
 
-
       <div class="relative bg-[#f1f5f9] flex-1 min-h-[480px]">
         <svg id="europe-map" viewBox="0 0 900 620" class="w-full h-full block"></svg>
         <div id="map-status" class="hidden absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-slate-600"></div>
-
 
         <div id="tooltip" class="hidden pointer-events-none fixed z-40 w-72 bg-white border border-slate-300 rounded-lg shadow-xl p-3 text-xs">
           <div class="flex items-center gap-2 mb-1.5">
@@ -213,13 +197,11 @@ const INDEX_HTML = `<!DOCTYPE html>
       </div>
     </section>
 
-
     <aside class="lg:col-span-4 flex flex-col gap-5">
       <div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center">
         <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Advertisement</p>
         <p class="text-xs text-slate-500">Google AdSense Sidebar Unit (300×250)</p>
       </div>
-
 
       <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex-1">
         <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
@@ -231,7 +213,6 @@ const INDEX_HTML = `<!DOCTYPE html>
     </aside>
   </main>
 
-
   <footer class="max-w-7xl w-full mx-auto px-4 pb-6">
     <div class="bg-white border border-dashed border-slate-300 rounded-xl p-4 text-center mb-4">
       <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Advertisement</p>
@@ -242,7 +223,6 @@ const INDEX_HTML = `<!DOCTYPE html>
       <span>www.europedailynews.com</span>
     </div>
   </footer>
-
 
   <div id="story-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-xl max-w-xl w-full shadow-2xl overflow-hidden">
@@ -259,7 +239,6 @@ const INDEX_HTML = `<!DOCTYPE html>
       <div id="modal-body" class="p-5 space-y-4 max-h-[70vh] overflow-y-auto"></div>
     </div>
   </div>
-
 
   <script>
     const EUROPEAN_NEWS_DATA = {
@@ -450,11 +429,9 @@ const INDEX_HTML = `<!DOCTYPE html>
       ]}
     };
 
-
     const ISO_NUM_TO_COUNTRY = Object.fromEntries(
       Object.entries(EUROPEAN_NEWS_DATA).map(([name, data]) => [String(data.isoNum), name])
     );
-
 
     const COUNTRY_CAPITALS = [
       { name: "United Kingdom", label: "United Kingdom", capital: "London", coords: [-1.5, 52.5], labelOffset: [-16, -16] },
@@ -496,16 +473,13 @@ const INDEX_HTML = `<!DOCTYPE html>
       { name: "Ukraine", label: "Ukraine", capital: "Kyiv", coords: [31.2, 49.5], labelOffset: [0, -8] }
     ];
 
-
     function getFlagUrl(iso2) {
       return "https://flagcdn.com/w40/" + iso2 + ".png";
     }
 
-
     function formatViews(n) {
       return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n) + " views";
     }
-
 
     function resolveCountryName(feature) {
       const idKey = feature && feature.id != null ? String(feature.id).padStart(3, "0") : "";
@@ -516,11 +490,9 @@ const INDEX_HTML = `<!DOCTYPE html>
       return propName && EUROPEAN_NEWS_DATA[propName] ? propName : "";
     }
 
-
     function openModal(countryName) {
       const data = EUROPEAN_NEWS_DATA[countryName];
       if (!data) return;
-
 
       const modal = document.getElementById("story-modal");
       document.getElementById("modal-flag").src = getFlagUrl(data.iso2);
@@ -528,7 +500,6 @@ const INDEX_HTML = `<!DOCTYPE html>
       document.getElementById("modal-title").textContent = countryName + " — Top 3 Stories";
       document.getElementById("modal-subtitle").textContent =
         data.outlet + " • " + data.language + (data.translated ? " (Translated to English)" : "");
-
 
       const maxViews = Math.max(...data.stories.map(s => s.views));
       const body = document.getElementById("modal-body");
@@ -552,17 +523,15 @@ const INDEX_HTML = `<!DOCTYPE html>
         );
       }).join("");
 
-
       modal.classList.remove("hidden");
     }
-
 
     function initTickerAndSidebar() {
       const entries = Object.entries(EUROPEAN_NEWS_DATA);
       const track = document.getElementById("ticker-track");
       const itemsHtml = entries.map(([country, data]) => {
         const lead = data.stories[0];
-        const safeCountry = country.replace(/'/g, "\\\\'");
+        const safeCountry = country.replace(/'/g, "\\'");
         return (
           '<button type="button" onclick="openModal(\\'' + safeCountry + '\\')" ' +
             'class="inline-flex items-center gap-2 px-5 text-xs hover:text-sky-200 transition-colors whitespace-nowrap">' +
@@ -575,12 +544,11 @@ const INDEX_HTML = `<!DOCTYPE html>
       }).join("");
       track.innerHTML = itemsHtml + itemsHtml;
 
-
       const list = document.getElementById("country-list");
       document.getElementById("country-count").textContent = entries.length + " countries";
       list.innerHTML = entries.map(([country, data]) => {
         const lead = data.stories[0];
-        const safeCountry = country.replace(/'/g, "\\\\'");
+        const safeCountry = country.replace(/'/g, "\\'");
         return (
           '<li>' +
             '<button type="button" onclick="openModal(\\'' + safeCountry + '\\')" ' +
@@ -599,19 +567,16 @@ const INDEX_HTML = `<!DOCTYPE html>
       }).join("");
     }
 
-
     async function renderMap() {
       const svg = d3.select("#europe-map");
       const statusEl = document.getElementById("map-status");
       const tooltip = document.getElementById("tooltip");
-
 
       const topoUrls = [
         "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json",
         "https://unpkg.com/world-atlas@2/countries-50m.json",
         "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
       ];
-
 
       let worldData = null;
       for (const url of topoUrls) {
@@ -624,29 +589,24 @@ const INDEX_HTML = `<!DOCTYPE html>
         } catch (_) {}
       }
 
-
       if (!worldData || !window.topojson) {
         statusEl.textContent = "Unable to load map geometry right now. Please check your internet connection and refresh.";
         statusEl.classList.remove("hidden");
         return;
       }
 
-
       const countries = topojson.feature(worldData, worldData.objects.countries).features.filter(f => {
         const coords = d3.geoCentroid(f);
         return coords[0] > -26 && coords[0] < 48 && coords[1] > 32 && coords[1] < 73;
       });
-
 
       const projection = d3.geoMercator()
         .center([12.5, 53.2])
         .scale(740)
         .translate([450, 315]);
 
-
       const path = d3.geoPath().projection(projection);
       const g = svg.append("g");
-
 
       g.selectAll("path")
         .data(countries)
@@ -673,7 +633,6 @@ const INDEX_HTML = `<!DOCTYPE html>
           document.getElementById("tooltip-headline").textContent = lead.title;
           document.getElementById("tooltip-views").textContent = formatViews(lead.views) + " • Click for Top 3";
 
-
           tooltip.style.left = Math.min(window.innerWidth - 304, event.clientX + 14) + "px";
           tooltip.style.top = Math.min(window.innerHeight - 170, event.clientY + 14) + "px";
           tooltip.classList.remove("hidden");
@@ -686,15 +645,12 @@ const INDEX_HTML = `<!DOCTYPE html>
           }
         });
 
-
       const labelGroup = g.append("g").attr("class", "map-labels");
-
 
       COUNTRY_CAPITALS.forEach(cap => {
         const projected = projection(cap.coords);
         if (!projected) return;
         const [cx, cy] = projected;
-
 
         labelGroup.append("circle")
           .attr("cx", cx)
@@ -702,11 +658,9 @@ const INDEX_HTML = `<!DOCTYPE html>
           .attr("r", 2.6)
           .attr("class", "map-capital-dot");
 
-
         const [ox, oy] = cap.labelOffset || [0, -10];
         const lx = cx + ox;
         const ly = cy + oy;
-
 
         labelGroup.append("text")
           .attr("x", lx)
@@ -714,7 +668,6 @@ const INDEX_HTML = `<!DOCTYPE html>
           .attr("text-anchor", "middle")
           .attr("class", "map-country-label")
           .text(cap.label);
-
 
         labelGroup.append("text")
           .attr("x", lx)
@@ -725,12 +678,10 @@ const INDEX_HTML = `<!DOCTYPE html>
       });
     }
 
-
     document.getElementById("current-date").textContent = new Date().toLocaleDateString("en-GB", {
       weekday: "short", day: "numeric", month: "short", year: "numeric"
     });
     document.getElementById("year").textContent = new Date().getFullYear();
-
 
     document.getElementById("modal-close").addEventListener("click", () => {
       document.getElementById("story-modal").classList.add("hidden");
@@ -741,13 +692,11 @@ const INDEX_HTML = `<!DOCTYPE html>
       }
     });
 
-
     initTickerAndSidebar();
     renderMap();
   </script>
 </body>
 </html>`;
-
 
 export default {
   async fetch(request) {
@@ -755,7 +704,6 @@ export default {
     if (url.pathname === "/health") {
       return new Response("ok", { status: 200 });
     }
-
 
     return new Response(INDEX_HTML, {
       status: 200,
@@ -767,4 +715,3 @@ export default {
     });
   }
 };
-
