@@ -588,9 +588,31 @@
       }
     }
 
+    // Fetch live Monday–Sunday headlines from your Cloudflare Worker
+    async function loadLiveWeeklyNews() {
+      const WORKER_URL = "https://europe-news-rss.james90cusack.workers.dev/";
+      try {
+        const res = await fetch(WORKER_URL);
+        if (!res.ok) return;
+        const liveData = await res.json();
+
+        Object.entries(liveData).forEach(([country, liveStories]) => {
+          if (EUROPEAN_NEWS_DATA[country] && Array.isArray(liveStories) && liveStories.length > 0) {
+            EUROPEAN_NEWS_DATA[country].stories = liveStories;
+          }
+        });
+
+        renderTicker();
+        renderCountryList();
+      } catch (err) {
+        console.warn("Using fallback news data:", err);
+      }
+    }
+
     renderTicker();
     renderCountryList();
     initMap();
+    loadLiveWeeklyNews();
   </script>
 </body>
 </html>
